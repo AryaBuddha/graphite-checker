@@ -3,5 +3,6 @@ import GraphiteCheckerCore
 
 runModelTests()
 runStackBuilderTests()
+runGitHubClientTests()
 
 finishAndExit()
