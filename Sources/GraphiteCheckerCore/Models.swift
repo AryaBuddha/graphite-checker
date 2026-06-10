@@ -95,6 +95,13 @@ public struct Stack: Equatable, Identifiable, Sendable {
         layers.map(\.pr.updatedAt).max() ?? .distantPast
     }
 
+    /// The stack's page in the Graphite web app (any PR's page shows the
+    /// whole stack; use the root's).
+    public var graphiteURL: URL? {
+        guard let root = layers.first else { return nil }
+        return URL(string: "https://app.graphite.com/github/pr/\(repo)/\(root.pr.number)")
+    }
+
     /// Walk from the bottom up; report the first layer that hasn't passed.
     public var status: StackStatus {
         for layer in layers {

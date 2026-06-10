@@ -32,27 +32,44 @@ struct StackRowView: View {
     }
 
     private var collapsedRow: some View {
-        Button(action: onToggle) {
-            HStack(spacing: 8) {
-                Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(stack.name)
-                        .fontWeight(.medium)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                    Text("\(stack.repo) · \(stack.layers.count) PR\(stack.layers.count == 1 ? "" : "s")")
-                        .font(.caption)
+        HStack(spacing: 8) {
+            Button(action: onToggle) {
+                HStack(spacing: 8) {
+                    Image(systemName: isExpanded ? "chevron.down" : "chevron.right")
+                        .font(.caption2)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(stack.name)
+                            .fontWeight(.medium)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        Text("\(stack.repo) · \(stack.layers.count) PR\(stack.layers.count == 1 ? "" : "s")")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 12)
+                    statusLabel
                 }
-                Spacer(minLength: 12)
-                statusLabel
+                .contentShape(Rectangle())
             }
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            graphiteButton
         }
-        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var graphiteButton: some View {
+        if let url = stack.graphiteURL {
+            Button {
+                NSWorkspace.shared.open(url)
+            } label: {
+                Image(systemName: "square.stack.3d.up.fill")
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.borderless)
+            .help("Open stack in Graphite")
+        }
     }
 
     private var statusLabel: some View {
@@ -61,7 +78,7 @@ struct StackRowView: View {
             .foregroundStyle(statusColor)
             .lineLimit(1)
             .truncationMode(.middle)
-            .frame(maxWidth: 130, alignment: .trailing)
+            .frame(maxWidth: 170, alignment: .trailing)
     }
 
     private var statusText: String {

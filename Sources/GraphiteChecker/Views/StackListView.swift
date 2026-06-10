@@ -24,7 +24,7 @@ struct StackListView: View {
             Divider()
             footer
         }
-        .frame(width: 360)
+        .frame(width: 440)
         .task { await store.refresh() } // refresh on dropdown open (debounced)
     }
 
