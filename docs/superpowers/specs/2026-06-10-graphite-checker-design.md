@@ -42,11 +42,11 @@ each layer (PR) with its own CI status and a link to its GitHub PR page.
   (its base is trunk: `main`, `develop`, etc.).
 - A stack = a root plus the chain of PRs above it. Standalone PRs are 1-layer
   stacks (user chose to include all open PRs).
-- If a branch has multiple children (forked stack), treat each child chain as
-  part of the same stack and list layers grouped by depth; this is an edge
-  case — first version may simply follow the longest chain and list extra
-  children flat. Must not crash or drop PRs: every open PR appears in exactly
-  one stack.
+- Forked stacks (a branch with multiple open children) are an edge case. v1
+  rule: the stack's layer list is a depth-first walk of the tree from the
+  root, so siblings appear sequentially after their shared parent; depth is
+  shown per layer. Invariant: every open PR appears in exactly one stack,
+  exactly once — never dropped, never duplicated.
 - Stack display name: bottom (root) PR's head branch name. Layer count shown
   alongside.
 - Sort stacks by the max `updatedAt` across their PRs, descending.
