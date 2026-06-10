@@ -95,6 +95,21 @@ public struct Stack: Equatable, Identifiable, Sendable {
         layers.map(\.pr.updatedAt).max() ?? .distantPast
     }
 
+    /// Ticket ID (e.g. "WAY-2185") pulled from the root PR's title or branch;
+    /// falls back to the root branch name for untracked work.
+    public var displayTitle: String {
+        guard let root = layers.first?.pr else { return name }
+        for source in [root.title, root.headRefName] {
+            if let range = source.range(
+                of: #"[A-Za-z]{2,}-\d+"#,
+                options: .regularExpression
+            ) {
+                return source[range].uppercased()
+            }
+        }
+        return name
+    }
+
     /// The stack's page in the Graphite web app (any PR's page shows the
     /// whole stack; use the root's).
     public var graphiteURL: URL? {

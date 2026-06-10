@@ -39,7 +39,7 @@ struct StackRowView: View {
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(stack.name)
+                        Text(stack.displayTitle)
                             .fontWeight(.medium)
                             .lineLimit(1)
                             .truncationMode(.middle)

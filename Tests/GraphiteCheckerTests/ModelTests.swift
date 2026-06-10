@@ -57,6 +57,28 @@ func runModelTests() {
         expectEqual(s.status, .noChecks(branch: "a"))
     }
 
+    test("displayTitle extracts ticket from PR title") {
+        var p = pr(1, head: "some/branch-name", base: "main")
+        p = PullRequest(
+            number: p.number, title: "WAY-2092: queue map layer embeddings",
+            isDraft: false, headRefName: p.headRefName, baseRefName: p.baseRefName,
+            repo: p.repo, url: p.url, updatedAt: p.updatedAt, ciStatus: p.ciStatus
+        )
+        expectEqual(stack(layers: [p]).displayTitle, "WAY-2092")
+    }
+
+    test("displayTitle extracts lowercase ticket from branch and uppercases it") {
+        let s = stack(layers: [
+            pr(1, head: "arya/way-2185-add-zoom-controls", base: "main"),
+        ])
+        expectEqual(s.displayTitle, "WAY-2185")
+    }
+
+    test("displayTitle falls back to branch name when no ticket") {
+        let s = stack(layers: [pr(1, head: "fix-typo", base: "main")])
+        expectEqual(s.displayTitle, "fix-typo")
+    }
+
     test("graphiteURL points at the root PR's Graphite page") {
         let s = stack(layers: [
             pr(3137, head: "a", base: "main", repo: "Waypoint-Transit/waypoint-chat"),
